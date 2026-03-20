@@ -1,0 +1,19 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+Debug/
+Release/
+*.user
+*.suo
+*.vcxproj.user
+*.sln.DotSettings
+*.pdb
+*.ilk
+
+# Build outputs
+*.dll
+*.exe
+*.lib
+*.obj
+*.res
