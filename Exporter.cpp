@@ -1,4 +1,11 @@
-#include "pch.h"
+#define WIN32_LEAN_AND_MEAN
+#define WIN32
+#define _DEBUG
+#define EXPORTER_EXPORTS
+#define _WINDOWS
+#define _USRDLL
+#define _USE_32BIT_TIME_T
+#include <windows.h>
 #include "stdafx.h"
 #include "FoxFunc.h" 
 #include <fstream>
@@ -56,11 +63,6 @@ __declspec(dllexport) int WINAPI EXPORT(CALCINFO* pData)
 		out.setf(ios::fixed);
 		out.precision(3);
 		for(int i=0;i<pData->m_nNumData;i++){
-			// 在 for 循环开头加（包含 <cstdio> 和 <cstdint> 如果需要）
-			char debug[128];
-			sprintf_s(debug, sizeof(debug), "条目 %d: 原始 m_time = %lld (0x%llX)\n", i, (long long)pData->m_pData[i].m_time, (long long)pData->m_pData[i].m_time);
-			OutputDebugStringA(debug);
-
 			struct tm tmptm;
 			localtime_s(&tmptm,&pData->m_pData[i].m_time);
 			char timestr[100];
