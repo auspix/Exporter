@@ -1,15 +1,9 @@
-#define WIN32_LEAN_AND_MEAN
-#define WIN32
-#define _DEBUG
-#define EXPORTER_EXPORTS
-#define _WINDOWS
-#define _USRDLL
 #define _USE_32BIT_TIME_T
 
 // Exporter.cpp
 // -----------------
 // Simple DLL export function for 飞狐交易师 (or compatible host).
-// need x86 build
+// need x86 build, disable precompiled header
 // var_export:="Exporter@export";
 // Put the Exporter.dll into 飞狐交易师目录 FmlDLL
 // 添加var_export:="Exporter@export";
