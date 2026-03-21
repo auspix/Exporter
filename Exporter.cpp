@@ -6,7 +6,7 @@
 // need x86 build, disable precompiled header
 // var_export:="Exporter@export";
 // Put the Exporter.dll into 飞狐交易师目录 FmlDLL
-// 添加var_export:="Exporter@export";
+// 只要在任何附图如macd公式上最后一行添加var_export:="Exporter@export";
 // 文件会被导出到 C:\temp\export 目录下,文件名格式为 股票标签_周期.txt,例如000001_30m.txt
 
 
