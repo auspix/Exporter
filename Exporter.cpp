@@ -5,12 +5,22 @@
 #define _WINDOWS
 #define _USRDLL
 #define _USE_32BIT_TIME_T
+
+// Exporter.cpp
+// -----------------
+// Simple DLL export function for 飞狐交易师 (or compatible host).
+// need x86 build
+// var_export:="Exporter@export";
+// Put the Exporter.dll into 飞狐交易师目录 FmlDLL
+// 添加var_export:="Exporter@export";
+// 文件会被导出到 C:\temp\export 目录下,文件名格式为 股票标签_周期.txt,例如000001_30m.txt
+
+
 #include <windows.h>
 #include "stdafx.h"
 #include "FoxFunc.h" 
 #include <fstream>
 #include <ctime>
-using namespace std;
 
 __declspec(dllexport) int WINAPI EXPORT(CALCINFO* pData)
 {
@@ -50,20 +60,22 @@ __declspec(dllexport) int WINAPI EXPORT(CALCINFO* pData)
 			mins = 30;
 		} 
 
-		// ensure export directory exists (adjust path as you want)
 		const char* exportDir = "C:\\temp\\export";
-		CreateDirectoryA(exportDir, NULL);
+		CreateDirectoryA(exportDir, NULL);  // 确保目录存在
 
-		char filename[100];
-		sprintf_s(filename,100,"%s\\%s_%dm%s","C:\\temp\\export",pData->m_strStkLabel,mins,".txt");
-		//可用DebugView工具查看输出的调试信息，确认文件路径和名称是否正确
+		char filename[260];  // 加大缓冲，防止溢出
+		sprintf_s(filename, sizeof(filename), "%s\\%s_%dm.txt", exportDir, pData->m_strStkLabel, mins);
+
+		// 调试输出完整路径
+		OutputDebugStringA("完整导出路径: ");
 		OutputDebugStringA(filename);
+		OutputDebugStringA("\n");
 		
-		ofstream out(filename);
-		out.setf(ios::fixed);
+		std::ofstream out(filename);
+		out.setf(std::ios::fixed);
 		out.precision(3);
+		tm tmptm;
 		for(int i=0;i<pData->m_nNumData;i++){
-			struct tm tmptm;
 			localtime_s(&tmptm,&pData->m_pData[i].m_time);
 			char timestr[100];
 			if(mins<240)
