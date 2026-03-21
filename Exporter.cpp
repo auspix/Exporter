@@ -49,12 +49,18 @@ __declspec(dllexport) int WINAPI EXPORT(CALCINFO* pData)
 
 		char filename[100];
 		sprintf_s(filename,100,"%s\\%s_%dm%s","C:\\temp\\export",pData->m_strStkLabel,mins,".txt");
+		//可用DebugView工具查看输出的调试信息，确认文件路径和名称是否正确
 		OutputDebugStringA(filename);
 		
 		ofstream out(filename);
 		out.setf(ios::fixed);
 		out.precision(3);
 		for(int i=0;i<pData->m_nNumData;i++){
+			// 在 for 循环开头加（包含 <cstdio> 和 <cstdint> 如果需要）
+			char debug[128];
+			sprintf_s(debug, sizeof(debug), "条目 %d: 原始 m_time = %lld (0x%llX)\n", i, (long long)pData->m_pData[i].m_time, (long long)pData->m_pData[i].m_time);
+			OutputDebugStringA(debug);
+
 			struct tm tmptm;
 			localtime_s(&tmptm,&pData->m_pData[i].m_time);
 			char timestr[100];
